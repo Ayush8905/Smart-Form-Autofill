@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:9090';
+const API_URL = 'https://smart-form-autofill.onrender.com';
 
 // DOM Elements
 const loginView = document.getElementById('loginView');
