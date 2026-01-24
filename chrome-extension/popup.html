@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartForm Autofill</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Not Logged In View -->
+        <div id="loginView" class="view">
+            <h1>🔐 SmartForm Autofill</h1>
+
+            <!-- Login Section -->
+            <div id="loginSection">
+                <h2>Login</h2>
+                <input type="text" id="loginUsername" placeholder="Username" />
+                <input type="password" id="loginPassword" placeholder="Password" />
+                <button id="loginBtn">Login</button>
+                <p class="switch-link">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+            </div>
+
+            <!-- Register Section -->
+            <div id="registerSection" style="display: none;">
+                <h2>Register</h2>
+                <input type="text" id="regUsername" placeholder="Username" />
+                <input type="email" id="regEmail" placeholder="Email" />
+                <input type="password" id="regPassword" placeholder="Password" />
+                <button id="registerBtn">Register</button>
+                <p class="switch-link">Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </div>
+
+            <div id="authMessage" class="message"></div>
+        </div>
+
+        <!-- Logged In View -->
+        <div id="mainView" class="view" style="display: none;">
+            <div class="header">
+                <h1>SmartForm Autofill</h1>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+            <p class="username">Welcome, <span id="usernameDisplay"></span>!</p>
+
+            <!-- Profile Selection -->
+            <div class="section">
+                <h3>Select Profile to Autofill</h3>
+                <select id="profileSelect">
+                    <option value="">-- Select Profile --</option>
+                </select>
+                <button id="autofillBtn" class="primary-btn" disabled>Autofill Current Page</button>
+            </div>
+
+            <!-- Manage Profiles -->
+            <div class="section">
+                <h3>Manage Profiles</h3>
+                <button id="showAddProfile" class="secondary-btn">+ Add New Profile</button>
+                <div id="profilesList"></div>
+            </div>
+
+            <!-- Add Profile Form -->
+            <div id="addProfileForm" style="display: none;">
+                <h3>Add New Profile</h3>
+                <input type="text" id="profileName" placeholder="Profile Name *" required />
+
+                <h4>Standard Fields</h4>
+                <input type="text" id="firstName" placeholder="First Name" />
+                <input type="text" id="lastName" placeholder="Last Name" />
+                <input type="email" id="email" placeholder="Email" />
+                <input type="tel" id="phone" placeholder="Phone" />
+                <input type="text" id="address" placeholder="Address" />
+                <input type="text" id="city" placeholder="City" />
+                <input type="text" id="state" placeholder="State" />
+                <input type="text" id="zipCode" placeholder="Zip Code" />
+                <input type="text" id="country" placeholder="Country" />
+                <input type="date" id="dateOfBirth" placeholder="Date of Birth" />
+                <input type="text" id="company" placeholder="Company" />
+                <input type="text" id="jobTitle" placeholder="Job Title" />
+
+                <h4>Custom Fields</h4>
+                <p style="font-size: 12px; color: #666;">Add your own custom fields (e.g., "LinkedIn URL", "GitHub
+                    Username")</p>
+                <div id="customFieldsContainer"></div>
+                <button id="addCustomFieldBtn" class="secondary-btn" style="margin-top: 10px;">+ Add Custom
+                    Field</button>
+
+                <div style="margin-top: 20px;">
+                    <button id="saveProfileBtn" class="primary-btn">Save Profile</button>
+                    <button id="cancelAddProfile" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+
+            <div id="mainMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
